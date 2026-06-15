@@ -1,0 +1,7 @@
+#!/bin/bash
+# Show current Tor exit IP and Nyx status
+echo "=== Tor Exit IP ==="
+curl -s --socks5-hostname 127.0.0.1:9050 ifconfig.me 2>/dev/null || echo "Tor not reachable"
+echo ""
+echo "=== Nyx Process ==="
+ps aux | grep nyx | grep -v grep || echo "Nyx not running"

@@ -1,0 +1,52 @@
+# ls
+alias ll='ls -alF'
+alias la='ls -A'
+alias l='ls -CF'
+alias lt='ls -latr'
+
+# git
+alias gs='git status'
+alias gc='git commit'
+alias gp='git push'
+alias gpl='git pull'
+alias ga='git add'
+alias gd='git diff'
+alias gco='git checkout'
+alias gb='git branch'
+alias gl='git log --oneline --graph --all --decorate'
+
+# python
+alias py='python3'
+alias venv='python3 -m venv'
+alias act='source .venv/bin/activate'
+alias pipup='pip list --outdated --format=freeze | grep -v "^\-e" | cut -d = -f 1 | xargs -n1 pip install -U'
+
+# network / security
+alias nmap-quick='nmap -sT -sV -T4'
+alias nmap-full='nmap -sT -sV -sC -T4 -p-'
+alias nmap-udp='nmap -sU -T4 --top-ports=100'
+alias ipinfo='curl -s ip-api.com'
+alias myip='curl -s ifconfig.me'
+alias listen='ss -tulpn'
+alias scan-local='nmap -sn 192.168.1.0/24'
+alias proxy-on='export HTTP_PROXY=socks5://127.0.0.1:9050 HTTPS_PROXY=socks5://127.0.0.1:9050'
+alias proxy-off='unset HTTP_PROXY HTTPS_PROXY'
+alias dns-flush='sudo systemd-resolve --flush-caches'
+
+# system
+alias df='df -h'
+alias du='du -sh *'
+alias cpu='top -bn1 | grep "Cpu(s)"'
+alias mem='free -h'
+alias disks='lsblk -o NAME,SIZE,TYPE,MOUNTPOINT'
+alias ports='ss -tulpn | grep LISTEN'
+alias psg='ps aux | grep'
+
+# tmux
+alias ta='tmux attach -t'
+alias tn='tmux new -s'
+alias tl='tmux ls'
+alias tk='tmux kill-session -t'
+
+# dotfiles
+alias dotfiles='cd ~/keroxlabs/dotfiles'

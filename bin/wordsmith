@@ -1,0 +1,3 @@
+#!/bin/bash
+# Quick wrapper to run wordsmith from anywhere
+exec python3 ~/keroxlabs/wordsmith/wordsmith.py "$@"

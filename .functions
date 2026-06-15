@@ -1,0 +1,81 @@
+portscan() {
+    if [ $# -lt 1 ]; then
+        echo "Usage: portscan <target> [ports]"
+        echo "Example: portscan 10.0.0.5 1-1000"
+        return 1
+    fi
+    local target="$1"
+    local ports="${2:-1-1024}"
+    nmap -sT -sV -T4 -p "$ports" "$target"
+}
+
+genpass() {
+    local len="${1:-32}"
+    openssl rand -base64 "$len" | tr -d '\n'
+    echo
+}
+
+mkcd() {
+    mkdir -p "$1" && cd "$1"
+}
+
+extract() {
+    if [ -f "$1" ]; then
+        case "$1" in
+            *.tar.bz2) tar xjf "$1" ;;
+            *.tar.gz)  tar xzf "$1" ;;
+            *.bz2)     bunzip2 "$1" ;;
+            *.rar)     unrar x "$1" ;;
+            *.gz)      gunzip "$1" ;;
+            *.tar)     tar xf "$1" ;;
+            *.tbz2)    tar xjf "$1" ;;
+            *.tgz)     tar xzf "$1" ;;
+            *.zip)     unzip "$1" ;;
+            *.Z)       uncompress "$1" ;;
+            *)         echo "'$1' cannot be extracted" ;;
+        esac
+    else
+        echo "'$1' is not a valid file"
+    fi
+}
+
+mkvenv() {
+    local name="${1:-.venv}"
+    python3 -m venv "$name"
+    source "$name/bin/activate"
+    pip install --upgrade pip
+    echo "venv '$name' created and activated"
+}
+
+tmux-sessionizer() {
+    local dir
+    dir=$(find ~/keroxlabs ~/0x26w -mindepth 1 -maxdepth 2 -type d | fzf)
+    if [ -n "$dir" ]; then
+        local session
+        session=$(basename "$dir")
+        tmux new-session -d -s "$session" -c "$dir" 2>/dev/null
+        tmux switch-client -t "$session" 2>/dev/null || tmux attach -t "$session"
+    fi
+}
+
+ssh-into-lab() {
+    local ip="${1:-192.168.56.101}"
+    local user="${2:-msfadmin}"
+    ssh "$user@$ip" -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null
+}
+
+update-all() {
+    sudo apt update && sudo apt upgrade -y
+    pip list --outdated --format=freeze 2>/dev/null | grep -v "^\-e" | cut -d= -f1 | xargs -rn1 pip install -U 2>/dev/null
+    cargo install-update -a 2>/dev/null
+    echo "Update complete"
+}
+
+weather() {
+    local city="${1:-}"
+    if [ -n "$city" ]; then
+        curl -s "wttr.in/$city?format=3"
+    else
+        curl -s "wttr.in?format=3"
+    fi
+}
